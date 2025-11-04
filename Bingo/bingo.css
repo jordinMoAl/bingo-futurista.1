@@ -1,0 +1,187 @@
+/* bingo.css - Estilo Futurista: Negro, Celeste y Colores Vibrantes (TAMAÑO REDUCIDO) */
+
+/* Variables para facilidad de cambio */
+:root {
+    --bg-dark: #1a1a2e; /* Negro muy oscuro, casi azul marino */
+    --accent-blue: #00bcd4; /* Azul cian brillante (celeste principal) */
+    --accent-purple: #8e44ad; /* Morado vibrante para algunos detalles */
+    --accent-green: #2ecc71; /* Verde esmeralda */
+    --text-light: #e0e0e0; /* Texto claro para contraste */
+    --text-highlight: #ffeb3b; /* Amarillo brillante para resaltos */
+    --card-bg: #2b2b4d; /* Fondo de las casillas, oscuro con matiz */
+    --card-border: #00bcd4; /* Borde de las casillas */
+    --marked-bg: #e91e63; /* Rojo magenta vibrante para marcado */
+    --marked-glow: #e91e6380; /* Brillo para el marcado */
+    --button-bg: #00bcd4; /* Fondo del botón */
+    --button-hover: #0097a7; /* Hover del botón */
+    --message-bg: #3f51b5; /* Azul oscuro para mensajes */
+    --message-glow: #3f51b580; /* Brillo del mensaje */
+}
+
+/* Base del cuerpo: Fondo negro con degradado sutil */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #000000 100%);
+    margin: 0;
+    padding: 10px; /* Reducción de padding */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-light);
+    overflow-y: auto; /* Permitir scroll vertical si es necesario */
+}
+
+/* Contenedor principal del juego: Ancho máximo reducido */
+.bingo-container {
+    background-color: #2a2a4e;
+    padding: 30px; /* Reducción de padding */
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 188, 212, 0.4), /* Brillo celeste */
+                0 0 15px rgba(142, 68, 173, 0.3); /* Brillo morado */
+    text-align: center;
+    max-width: 550px; /* ANCHO MÁXIMO REDUCIDO */
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    transform: perspective(1000px) rotateX(2deg);
+    transition: transform 0.3s ease-in-out;
+}
+
+.bingo-container:hover {
+    transform: perspective(1000px) rotateX(0deg);
+}
+
+/* Título del juego: Tamaño de fuente reducido */
+h1 {
+    font-size: 2em; /* TAMAÑO DE FUENTE REDUCIDO */
+    font-weight: 700;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 8px var(--accent-blue), 0 0 15px var(--accent-purple);
+    letter-spacing: 1px;
+}
+
+/* Estilo del concepto que se canta: Tamaño de fuente y padding reducidos */
+.concepto-cantado {
+    background-color: var(--card-bg);
+    border: 2px solid var(--accent-blue);
+    border-radius: 10px;
+    padding: 15px; /* Reducción de padding */
+    margin-bottom: 20px;
+    font-size: 1.4em; /* TAMAÑO DE FUENTE REDUCIDO */
+    min-height: 60px; /* ALTURA MÍNIMA REDUCIDA */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-highlight);
+    box-shadow: 0 0 10px var(--accent-blue), 0 0 3px var(--accent-purple);
+    animation: pulseGlow 1.5s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 10px var(--accent-blue), 0 0 3px var(--accent-purple); }
+    to { box-shadow: 0 0 18px var(--accent-blue), 0 0 8px var(--accent-purple); }
+}
+
+
+/* Tarjeta de Bingo: Cuadrícula */
+.bingo-card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 5px; /* Reducción de gap */
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 3px solid var(--accent-blue);
+    border-radius: 10px;
+    padding: 5px; /* Reducción de padding */
+    margin-bottom: 25px;
+    box-shadow: 0 0 15px var(--accent-blue);
+}
+
+/* Celdas individuales del Bingo: Tamaño de fuente y altura mínima reducidos */
+.bingo-cell {
+    background-color: var(--card-bg);
+    border: 1px solid var(--accent-blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px; /* Reducción de padding */
+    min-height: 70px; /* ALTURA MÍNIMA REDUCIDA */
+    font-size: 0.9em; /* TAMAÑO DE FUENTE MÁS PEQUEÑO */
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+    color: var(--text-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.bingo-cell:hover:not(.marked) {
+    background-color: #4a4a70;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.5);
+}
+
+/* Celda marcada */
+.marked {
+    background-color: var(--marked-bg) !important;
+    color: #fff !important;
+    transform: scale(0.98);
+    pointer-events: none;
+    box-shadow: 0 0 15px var(--marked-glow), 0 0 8px var(--marked-glow);
+    animation: popMark 0.3s ease-out;
+    border-color: var(--marked-bg);
+}
+
+@keyframes popMark {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    80% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(0.98); }
+}
+
+/* Espacio libre */
+.free-space {
+    background-color: var(--accent-green) !important;
+    font-size: 1.4em; /* Reducción de fuente */
+}
+
+/* Botón "Cantar Siguiente Concepto": Padding y fuente ajustados */
+#nextConceptBtn {
+    padding: 12px 25px;
+    font-size: 1em; /* Reducción de fuente */
+    background: linear-gradient(90deg, var(--button-bg), var(--accent-purple));
+    color: var(--text-light);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.4);
+    font-weight: bold;
+}
+
+#nextConceptBtn:hover {
+    background: linear-gradient(90deg, var(--button-hover), #9b59b6);
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 6px 15px rgba(0, 188, 212, 0.6);
+}
+
+/* Mensajes de feedback */
+.message {
+    background-color: var(--message-bg);
+    border: 1px solid var(--accent-blue);
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 1em; /* Reducción de fuente */
+    color: var(--text-light);
+    box-shadow: 0 0 8px var(--message-glow);
+}
+
+/* Importar fuente Poppins de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
